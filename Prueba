@@ -1,0 +1,126 @@
+mi-gmail-clon
+index.html
+login.html
+inbox.html
+app.js
+data.json
+styles.css
+{
+  "users": [
+    {
+      "email": "usuario@gmail.com",
+      "password": "123456",
+      "messages": [
+        {
+          "from": "admin@gmail.com",
+          "subject": "Bienvenido",
+          "body": "Este es tu primer mensaje"
+        },
+        {
+          "from": "soporte@gmail.com",
+          "subject": "Aviso",
+          "body": "Tu cuenta fue creada correctamente"
+        }
+      ]
+    }
+  ]
+}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h2>Iniciar sesión</h2>
+
+<input type="email" id="email" placeholder="Correo"><br><br>
+<input type="password" id="password" placeholder="Contraseña"><br><br>
+
+<button onclick="login()">Entrar</button>
+
+<script src="app.js"></script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Inbox</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h2>Bandeja de entrada</h2>
+
+<div id="messages"></div>
+
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+
+if (!user) {
+  window.location.href = "login.html";
+}
+
+const container = document.getElementById("messages");
+
+user.messages.forEach(msg => {
+  container.innerHTML += `
+    <div>
+      <b>${msg.subject}</b><br>
+      De: ${msg.from}<br>
+      <p>${msg.body}</p>
+    </div>
+  `;
+});
+</script>
+</body>
+</html>
+async function login() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const res = await fetch("data.json");
+  const data = await res.json();
+
+  const user = data.users.find(
+    u => u.email === email && u.password === password
+  );
+
+  if (user) {
+    localStorage.setItem("user", JSON.stringify(user));
+    window.location.href = "inbox.html";
+  } else {
+    alert("Correo o contraseña incorrectos");
+  }
+}
+body {
+  font-family: Arial;
+  background: #f1f3f4;
+  text-align: center;
+}
+
+input {
+  padding: 10px;
+  width: 250px;
+}
+
+button {
+  padding: 10px 20px;
+  background: #1a73e8;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+div {
+  background: white;
+  margin: 10px auto;
+  padding: 15px;
+  width: 300px;
+  border-radius: 5px;
+}
+<script>
+window.location.href = "login.html";
+</script>
